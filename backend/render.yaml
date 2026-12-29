@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meritz-stock-price-bridge
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /docs
+    envVars:
+      - key: MERITZ_APP_KEY
+        sync: false
+      - key: MERITZ_APP_SECRET
+        sync: false
+      - key: APP_ACCESS_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MERITZ_MAC_ADDRESS
+        sync: false
