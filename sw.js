@@ -1,4 +1,4 @@
-const CACHE = 'stock-manager-v3';
+const CACHE = 'stock-manager-v4';
 const FILES = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
