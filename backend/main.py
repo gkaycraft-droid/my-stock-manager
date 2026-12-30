@@ -154,7 +154,7 @@ def prices(
     check_rate_limit(request)
     code_list = list(
         dict.fromkeys(
-            value.strip().zfill(6)
+            value.strip().upper().zfill(6)
             for value in codes.split(",")
             if value.strip()
         )
@@ -162,11 +162,11 @@ def prices(
     if (
         not code_list
         or len(code_list) > 50
-        or any(not (len(code) == 6 and code.isdigit()) for code in code_list)
+        or any(not (len(code) == 6 and code.isalnum()) for code in code_list)
     ):
         raise HTTPException(
             status_code=400,
-            detail="종목코드는 6자리 숫자이며 한 번에 최대 50개까지 조회할 수 있습니다.",
+            detail="종목코드는 6자리 영숫자이며 한 번에 최대 50개까지 조회할 수 있습니다.",
         )
 
     items = []
